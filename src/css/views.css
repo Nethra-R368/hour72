@@ -1,0 +1,105 @@
+.rows { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.rows h2 { font-weight: 550; }
+.rows .name { outline: 0; }
+.key, .when { color: var(--ink-faint); white-space: nowrap; }
+.tick { appearance: none; display: grid; place-content: center; width: 16px; height: 16px; border: 1.5px solid var(--ink-faint); border-radius: 4px; cursor: pointer; opacity: 0; transition: opacity var(--quick), background var(--quick); }
+.tick:checked { opacity: 1; border-color: var(--accent); background: var(--accent); }
+.tick:checked::after { content: ''; width: 4px; height: 8px; margin-top: -2px; border: solid var(--on-accent); border-width: 0 2px 2px 0; rotate: 45deg; }
+:is(.row, .card):hover .tick, :is(.row, .card)[data-at] .tick { opacity: 1; }
+.nothing { padding: 12px; color: var(--ink-faint); }
+
+/* List. The scroll padding keeps the cursor out from under the sticky heading and the floating bars. */
+.list { scroll-padding: 40px 0 88px; }
+.list section > header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px 0 44px; background: var(--hover); border-bottom: 1px solid var(--line); }
+.list .sum { margin-left: auto; padding-right: 8px; }
+.row { position: relative; display: grid; grid-template-columns: 16px 16px 40px 16px minmax(0, 1fr) auto 72px; align-items: center; gap: 12px; height: 40px; padding: 0 20px 0 16px; border-bottom: 1px solid var(--line); background: var(--surface); content-visibility: auto; contain-intrinsic-size: auto 40px; }
+.row .name { font-weight: 450; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .name::after { content: ''; position: absolute; inset: 0; }
+.row .tick, .row .status { position: relative; z-index: 1; }
+.row .status { border-radius: 50%; }
+.row .status::before { content: ''; position: absolute; inset: -8px; }
+.row .when { text-align: right; }
+/* Selected rows that touch become one block. */
+.row[data-picked]:not([data-picked] + *) { border-top-left-radius: 8px; border-top-right-radius: 8px; }
+.row[data-picked]:not(:has(+ [data-picked])) { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+.row:hover, .card:hover { background: var(--hover); }
+:is(.row, .card, .task)[data-at] { background: var(--hover); }
+:is(.row, .card)[data-picked] { background: var(--chosen); }
+:is(.row, .card, .task):has(.name:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--round); }
+
+/* Board */
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(224px, 1fr); gap: 4px; padding: 0 8px; }
+.board section { display: flex; flex-direction: column; min-height: 0; border-radius: 8px; }
+.board section > header { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px 0 8px; flex: none; }
+.board section > header button { margin-left: auto; }
+.board section > ul { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 4px 4px 96px; overflow-y: auto; overscroll-behavior: contain; }
+.board section[data-over] { background: var(--hover); }
+.card { position: relative; display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); cursor: grab; user-select: none; -webkit-touch-callout: none; transition: border-color var(--quick); content-visibility: auto; contain-intrinsic-size: auto 92px; }
+.card:hover { border-color: var(--line-strong); }
+.card .top, .card .foot { display: flex; align-items: center; gap: 8px; }
+.card .top { justify-content: space-between; }
+.card .name { font-weight: 500; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.card .name::after { content: ''; position: absolute; inset: 0; }
+.card .tick { position: relative; z-index: 1; }
+.card .when { margin-left: auto; }
+.card[data-lifted] { opacity: .35; }
+.line { height: 2px; margin: -2px 4px; border-radius: 1px; background: var(--accent); flex: none; }
+.ghost { position: fixed; z-index: 10; top: 0; left: 0; pointer-events: none; }
+.ghost .card { rotate: 1.5deg; box-shadow: var(--float); }
+[data-dragging] { cursor: grabbing; }
+
+/* 72 hours. One scale of 72 on a wide screen, 24 per day on a phone: only --from and --span differ. */
+.hours { --from: 0; --span: 72; --label: 340px; padding-bottom: 96px; }
+.hours section { position: relative; }
+.hours section > header { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 6px; }
+.hours .track { position: relative; }
+.hours .back { position: absolute; inset: 0 24px 0 calc(var(--label) + 16px); }
+.track > i { position: absolute; left: calc((var(--at) - var(--from)) / var(--span) * 100%); width: calc(var(--long) / var(--span) * 100%); }
+.night { inset-block: 0; background: var(--hover); }
+.tick-line { inset-block: 0; width: 0; border-left: 1px solid var(--line); }
+.tick-line b { position: absolute; top: 14px; left: 4px; font: var(--small); color: var(--ink-faint); }
+.task { position: relative; display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; height: 32px; margin: 0 8px; padding: 0 16px 0 8px; border-radius: var(--round); }
+.task[data-at], .task:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.task .label { display: flex; align-items: center; gap: 10px; min-width: 0; padding-right: 16px; }
+.task .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task .name::after { content: ''; position: absolute; inset: 0; }
+/* The thin edge keeps yellow and green bars visible on white. */
+.bar { height: 14px; top: -7px; border-radius: 4px; min-width: 6px; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 35%, transparent); }
+
+.untimed { padding: 20px 16px; color: var(--ink-faint); }
+.untimed button { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+.empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; color: var(--ink-soft); }
+.empty h2 { font: 600 var(--title); color: var(--ink); overflow-wrap: anywhere; }
+.empty .button { margin-top: 12px; }
+
+.skeleton { flex: 1; padding-top: 36px; animation: appear var(--slow) var(--normal) both; }
+.skeleton i { display: block; height: 40px; border-bottom: 1px solid var(--line); }
+.skeleton i::before { content: ''; display: block; width: var(--w); height: 10px; margin: 0 16px 0 44px; translate: 0 15px; border-radius: 5px; background: var(--hover); }
+@keyframes appear { from { opacity: 0; } }
+
+@media (max-width: 1279px) { .hours { --label: 260px; } }
+@media (max-width: 767px) {
+  .list { padding-bottom: 96px; }
+  .list section > header { padding-left: 16px; }
+  .row { grid-template: 'status name name name tick' auto '. key mark chip when' 20px / 20px auto auto 1fr auto; gap: 4px 8px; height: auto; min-height: 64px; padding: 12px 16px; contain-intrinsic-size: auto 68px; }
+  .row .status { grid-area: status; align-self: start; margin-top: 2px; }
+  .row .name { grid-area: name; white-space: normal; font: 450 var(--lead); line-height: 20px; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .row .key { grid-area: key; }
+  .row > svg { grid-area: mark; }
+  .row .chip { grid-area: chip; justify-self: start; }
+  .row .when { grid-area: when; }
+  .row .tick { grid-area: tick; justify-self: end; align-self: start; opacity: .6; width: 20px; height: 20px; }
+  .row .tick::before { content: ''; position: absolute; inset: -12px; }
+  .board { grid-auto-columns: min(84vw, 320px); scroll-snap-type: x mandatory; scroll-padding: 8px; }
+  .board[data-dragging] { scroll-snap-type: none; }
+  .board section { scroll-snap-align: start; }
+  .card .name { font: 500 var(--lead); line-height: 20px; }
+  .card .tick { opacity: .6; width: 20px; height: 20px; }
+  .hours section { --from: var(--day); --span: 24; overflow: clip; }
+  .hours section > header { padding-bottom: 28px; }
+  .hours .back { inset: 0 16px; overflow: clip; }
+  .tick-line b { top: 38px; }
+  .task { grid-template: 'label' 24px 'track' 20px / minmax(0, 1fr); height: 48px; margin: 0; padding: 0 16px; border-radius: 0; }
+  .task .label { padding: 0; }
+}

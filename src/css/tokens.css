@@ -1,0 +1,64 @@
+/* Every colour, size and duration of the app. No other file may name its own: test/css.test.ts checks that. */
+@font-face {
+  font-family: 'Inter';
+  src: url('./inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces, from the page upwards */
+  --page: light-dark(#f7f7f8, #0d0e10);
+  --surface: light-dark(#ffffff, #131417);
+  --raised: light-dark(#ffffff, #1b1c20);
+  --hover: light-dark(#f1f1f4, #1d1f23);
+  --chosen: light-dark(#e8ebfb, #23263a);
+  --line: light-dark(#e4e4e8, #26282d);
+  --line-strong: light-dark(#cfcfd6, #3a3c44);
+
+  /* Ink */
+  --ink: light-dark(#17181b, #f0f0f2);
+  --ink-soft: light-dark(#4c4e57, #b2b4bd);
+  --ink-faint: light-dark(#676a75, #8b8e99);
+  --accent: light-dark(#4657d6, #8291ff);
+  --on-accent: light-dark(#ffffff, #0d0e10);
+  --bad: light-dark(#b3262b, #ff8a86);
+
+  /* Status, always drawn with its own shape as well */
+  --s-backlog: light-dark(#8a8d98, #777a85);
+  --s-todo: light-dark(#6b6e79, #a4a7b2);
+  --s-doing: light-dark(#c98500, #f0b83c);
+  --s-review: light-dark(#12805c, #46c496);
+  --s-done: light-dark(#4657d6, #8291ff);
+
+  /* Areas, always with their name beside them */
+  --a-layout: light-dark(#257de0, #338ced);
+  --a-state: light-dark(#f47230, #e76624);
+  --a-interaction: light-dark(#00b894, #00a888);
+  --a-edges: light-dark(#f2a600, #d28e05);
+  --a-proof: light-dark(#ee7fac, #e24d8b);
+
+  /* Type: four sizes, line heights on the 4 px grid */
+  --sans: 'Inter', system-ui, sans-serif;
+  --small: 11px/16px var(--sans);
+  --body: 13px/20px var(--sans);
+  --lead: 15px/24px var(--sans);
+  --title: 20px/28px var(--sans);
+
+  /* Shape and depth. Only things that float have a shadow. */
+  --round: 6px;
+  --round-big: 12px;
+  --float: 0 0 0 1px var(--line-strong), 0 16px 48px light-dark(rgb(23 24 27 / .18), rgb(0 0 0 / .6));
+  --veil: light-dark(rgb(23 24 27 / .25), rgb(0 0 0 / .55));
+
+  /* Motion: three durations, one curve */
+  --quick: 90ms;
+  --normal: 160ms;
+  --slow: 240ms;
+  --curve: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Less motion: the same steps, without the movement. One rule is enough because every duration is above. */
+@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --normal: 0ms; --slow: 0ms; } }
