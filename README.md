@@ -20,7 +20,7 @@ The written plan is in [BLUEPRINT.md](BLUEPRINT.md).
 
 | Press | What happens |
 |---|---|
-| `/` then `is:todo` then `Enter` | 26 issues, the cursor is on the first |
+| `/` then `is:todo` then `Enter` | 25 issues, the cursor is on the first |
 | `Shift` + `↓` seven times | eight are selected |
 | `S`, then `5` | done: they leave the list and the cursor lands on the next row that is still there |
 | `Ctrl` + `Z` | all eight return to their places, selected again |
@@ -48,6 +48,14 @@ Edge cases have links, so nobody has to break anything to see them:
 | Going from list to board drops the selection | kept, because the next thing people do usually needs it |
 | At 390 px a row stays one line and hides its key, labels and date | two lines, nothing hidden |
 | At 1440 px: sidebar 244 px, rows 44 px, group headings 36 px (measured in screenshots) | 232, 40 and 36. This is a study with its own proportions, not a copy |
+
+## The dry run
+
+The method was tried against the clock on 29 December, on a booking page that was not studied before:
+**[Ten Minutes](https://nethra-r368.github.io/ten-minutes/)** ([code, measurements and what went wrong](https://github.com/Nethra-R368/ten-minutes)).
+After 20 minutes all 32 measured texts, icons and boxes of its main view stood within 1 px of the reference. After 32 minutes it had
+three views, a dark theme and 17 browser tests. Then GitHub's computer failed one of them, and a stricter way of measuring found
+errors that the first one had hidden. Five steps of the plan have changed because of it.
 
 ## Run it
 

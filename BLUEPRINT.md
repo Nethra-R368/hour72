@@ -55,6 +55,16 @@ duration. Another measures the contrast of every text colour on every surface, l
 my screenshot lies over the reference, the largest difference is fixed first, then it is measured again. The phone pass is at
 hour 53, the side-by-side pass at hour 61.
 
+**This was tried against the clock on 29 December,** on a booking page that was not studied before:
+[Ten Minutes](https://nethra-r368.github.io/ten-minutes/) ([code and findings](https://github.com/Nethra-R368/ten-minutes)). After 20
+minutes all 32 measured texts, icons and boxes of its main view stood within 1 px of the reference, on a phone 22 of 23. After 32
+minutes three views, a dark theme and 17 browser tests stood. What went wrong has changed this plan:
+
+* One script photographs every state first, also hover, loading and motion. The dry run needed five visits.
+* GitHub runs the tests from hour 7 on. Its computer found a fault that mine had let pass.
+* PARITY.md gets distances in pixels. "99.7 % of the pixels match" sounded good, but an empty page would have reached 98.8 %.
+* Every address is opened cold once. Back had left the page.
+
 ## 3. State machine and persistence model
 
 ```
@@ -127,6 +137,7 @@ every deploy. **Not tested yet:** a real phone and a screen reader. Both have an
 | Live | Code | What it is |
 |---|---|---|
 | [Hour 72](https://nethra-r368.github.io/hour72/) | [hour72](https://github.com/Nethra-R368/hour72) | This slice. React 19 and TypeScript, no other package reaches the visitor |
+| [Ten Minutes](https://nethra-r368.github.io/ten-minutes/) | [ten-minutes](https://github.com/Nethra-R368/ten-minutes) | The dry run: one booking page rebuilt from screenshots, with the clock and the measurements |
 | [FloodLine](https://nethra-r368.github.io/floodline/) | [floodline](https://github.com/Nethra-R368/floodline) | Rescue requests during floods. **3rd of 339 submissions at LaunchPad Hacks 2026** |
 | [AuraBuy](https://agentic-ai-shopping-assistant.vercel.app) | [agentic-ai-shopping-assistant](https://github.com/Nethra-R368/agentic-ai-shopping-assistant) | Shopping assistant with streamed answers, compare and accounts. React 19, FastAPI, LangGraph, MongoDB. Its free server needs up to 30 seconds to wake |
 

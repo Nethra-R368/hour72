@@ -44,7 +44,7 @@ test('without a mouse: filter, select eight, finish them, change your mind', () 
   await page.keyboard.type('is:todo');
   await press(page, 'Enter');
   const all = await rowsOf(page);
-  assert.equal(all.length, 26);
+  assert.equal(all.length, 25);
   assert.equal(await keyAt(page), all[0]);
   for (let i = 0; i < 7; i++) await press(page, 'Shift+ArrowDown');
   assert.match(await page.innerText('.picked'), /^8 selected/);
@@ -58,7 +58,7 @@ test('without a mouse: filter, select eight, finish them, change your mind', () 
   assert.match(await page.innerText('.picked'), /^8 selected/);
   assert.equal(await keyAt(page), all[0]);
   await press(page, 'Control+Shift+z');
-  assert.equal((await rowsOf(page)).length, 18);
+  assert.equal((await rowsOf(page)).length, 17);
 }));
 
 test('the fast way: a letter opens the choices, a digit picks one, Alt moves the row', () => visit(async (page) => {
@@ -66,23 +66,23 @@ test('the fast way: a letter opens the choices, a digit picks one, Alt moves the
   assert.equal(await page.innerText('dialog [aria-selected=true] .text'), 'To do', 'the choice it has now is under the cursor');
   await press(page, '3');
   await page.locator('dialog').waitFor({ state: 'detached' });
-  assert.match(await page.innerText('section[aria-label^="In progress"]'), /H-6/);
-  assert.equal(await keyAt(page), 'H-6');
+  assert.match(await page.innerText('section[aria-label^="In progress"]'), /H-7/);
+  assert.equal(await keyAt(page), 'H-7');
   await press(page, 'j', 'Alt+ArrowDown');
-  assert.deepEqual((await rowsOf(page)).slice(2, 5), ['H-8', 'H-7', 'H-9']);
+  assert.deepEqual((await rowsOf(page)).slice(2, 5), ['H-9', 'H-8', 'H-10']);
   await press(page, 'Alt+ArrowUp', 'Control+b');
-  assert.deepEqual((await column(page, 'todo').locator('.key').allTextContents()).slice(0, 3), ['H-7', 'H-8', 'H-9']);
+  assert.deepEqual((await column(page, 'todo').locator('.key').allTextContents()).slice(0, 3), ['H-8', 'H-9', 'H-10']);
 }));
 
 test('undo still works after a reload', () => visit(async (page) => {
   await press(page, 'j', 'j', 'Delete');
-  assert.ok(!(await rowsOf(page)).includes('H-6'));
+  assert.ok(!(await rowsOf(page)).includes('H-7'));
   await saved(page);
   await page.reload();
   await page.waitForSelector('.row');
-  assert.ok(!(await rowsOf(page)).includes('H-6'));
+  assert.ok(!(await rowsOf(page)).includes('H-7'));
   await press(page, 'Control+z');
-  assert.equal((await rowsOf(page))[1], 'H-6');
+  assert.equal((await rowsOf(page))[1], 'H-7');
 }));
 
 test('two tabs stay in step', () => visit(async (page) => {
@@ -179,7 +179,7 @@ test('a card is dragged with the mouse, Escape puts it back, and no click slips 
   assert.equal(await column(page, 'doing').locator('.card').count(), 1);
   assert.equal(await page.locator('.panel').count(), 0);
   await press(page, 'Control+z');
-  assert.equal(await column(page, 'todo').locator('.card .key').first().innerText(), 'H-6');
+  assert.equal(await column(page, 'todo').locator('.card .key').first().innerText(), 'H-7');
 }, '#/board'));
 
 /** One finger on the glass, sent the way Chrome gets it from a real screen. */
@@ -246,7 +246,7 @@ test('every edge case opens by its link', async () => {
     await page.click('text=Clear the filter');
     assert.equal(await page.locator('.card').count(), 34);
   }, '#/board?f=zebra');
-  await visit(async (page) => { assert.match(await page.innerText('.untimed'), /4 more issues are not tied to the clock/); }, '#/hours?f=is:done');
+  await visit(async (page) => { assert.match(await page.innerText('.untimed'), /5 more issues are not tied to the clock/); }, '#/hours?f=is:done');
 });
 
 test('1,000 issues with awful titles: no sideways scroll, and a key press is drawn in time', () => visit(async (page) => {
