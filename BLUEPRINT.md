@@ -120,7 +120,7 @@ bound twice.
 | No network | It opens, once it has been visited |
 
 **Quality checks:** 26 tests without a browser and 16 workflows in a real Chrome, by keyboard, mouse and touch. Both run before
-every deploy. **Not tested yet:** a real phone, and a person who uses a screen reader. Both have an hour in the plan.
+every deploy. **Not tested yet:** a real phone and a screen reader. Both have an hour in the plan (30 and 65).
 
 ## 5. Shipped proof and team roles
 
@@ -144,5 +144,5 @@ tired I am at hour 60. Three nights of six hours are in the plan, and a test che
 **Stack:** React 19, TypeScript, Vite, hand-written CSS, `node --test`, GitHub Pages. No UI kit, because its look would have to be
 fought to reach the reference. No state library, because 77 lines of operations do the work.
 
-**AI tools:** Claude Code (Anthropic), in this round and in the finale. It planned and wrote most of the code, the tests and this
-text. I set the direction, approve what goes out and answer for it.
+**AI tools:** Claude Code (Anthropic), in this round and in the finale. It planned and wrote the code, the tests and this text.
+I set the direction, approve what goes out and answer for it.

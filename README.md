@@ -109,11 +109,11 @@ The numbers come from `npm run build` and `npm run test:browser` on an ordinary 
 
 No accounts and no server: everything stays in your browser. A shared link carries the view, not the data.
 If two tabs edit the same field of the same issue, the last one wins.
-It has not been tested with a screen reader by someone who uses one.
+It has not been tested on a real phone or with a screen reader yet.
 
 ## AI
 
-Built with **Claude Code** (Anthropic). It planned and wrote most of the code, the tests and this text. I set the direction,
+Built with **Claude Code** (Anthropic). It planned and wrote the code, the tests and this text. I set the direction,
 approve what goes out, and answer for it.
 
 ## Licence
