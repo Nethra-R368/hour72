@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "test:browser": "node --test --test-force-exit browser/*.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -18,6 +19,7 @@
     "@fontsource-variable/inter": "^6.0.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }
