@@ -1,5 +1,5 @@
 // List, board and hours are three drawings of one query: filter, then group, then sort.
-import { AREAS, BOARD, PRIORITIES, STATUSES, keyOf } from './types.ts';
+import { AREAS, LIST_ORDER, PRIORITIES, STATUSES, keyOf, statusName } from './types.ts';
 import type { Area, Issue, Priority, Status } from './types.ts';
 import type { Issues } from './ops.ts';
 
@@ -48,9 +48,9 @@ export function groupsOf(issues: Issues, text: string, layout: Layout): Group[] 
     const timed = rows.filter((i) => i.start !== null).sort((a, b) => a.start! - b.start! || byOrder(a, b));
     return DAYS.map((d) => ({ id: `day${d.id}`, name: d.name, ids: timed.filter((i) => dayOf(i.start) === d.id).map((i) => i.id) }));
   }
-  const wanted = layout === 'board' ? BOARD : STATUSES.map((s) => s.id);
+  const wanted = layout === 'board' ? STATUSES.map((s) => s.id) : LIST_ORDER;
   const all = wanted.map((status) => ({
-    id: status, status, name: STATUSES.find((s) => s.id === status)!.name,
+    id: status, status, name: statusName(status),
     ids: rows.filter((i) => i.status === status).sort(byOrder).map((i) => i.id),
   }));
   return layout === 'board' ? all : all.filter((g) => g.ids.length);

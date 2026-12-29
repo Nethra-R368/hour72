@@ -1,28 +1,28 @@
-// Search for the command menu: the letters must appear in order. Starts of words and runs of letters count more.
+// Search for the command menu. A letter must follow the one before it, or start a later word: "ss" and "set st" find "Set status".
+// Letters picked from the middle of words would match almost anything.
 export interface Hit { score: number; at: number[] }
 
 export function fuzzy(query: string, text: string): Hit | null {
   const q = query.toLowerCase().replace(/\s+/g, '');
   const t = text.toLowerCase();
   if (!q) return { score: 0, at: [] };
-  const whole = t.indexOf(query.toLowerCase().trim());
-  if (whole >= 0) {
-    const start = whole === 0 || /\W/.test(t[whole - 1]);
-    return { score: 100 + (start ? 50 : 0) - whole * 0.1 - t.length * 0.01, at: Array.from(query.trim(), (_, i) => whole + i) };
-  }
-  const at: number[] = [];
-  let score = 0;
-  for (let i = 0, from = 0; i < q.length; i++) {
-    // Prefer the start of a word if this letter begins one further on.
-    let place = t.indexOf(q[i], from);
-    if (place < 0) return null;
-    if (place !== at.at(-1)! + 1) {
-      const word = [...t.slice(from).matchAll(/(?<=^|\W)\w/g)].find((m) => m[0] === q[i]);
-      if (word) place = from + word.index;
+  const starts = [...t].flatMap((_, i) => (i === 0 || /[^\p{L}\p{M}\p{N}]/u.test(t[i - 1]) ? [i] : []));
+  const dead = new Set<string>(); // places already tried in vain, so a long query stays fast
+  const from = (n: number, i: number): number[] | null => {
+    if (t[i] !== q[n] || dead.has(`${n},${i}`)) return null;
+    if (n === q.length - 1) return [i];
+    for (const next of [i + 1, ...starts.filter((s) => s > i + 1)]) {
+      const rest = from(n + 1, next);
+      if (rest) return [i, ...rest];
     }
-    score += place === (at.at(-1) ?? -2) + 1 ? 6 : place === 0 || /\W/.test(t[place - 1]) ? 5 : 1;
-    at.push(place);
-    from = place + 1;
+    dead.add(`${n},${i}`);
+    return null;
+  };
+  for (const first of [...starts, ...Array(t.length).keys()]) {
+    const at = from(0, first);
+    if (!at) continue;
+    const runs = at.filter((place, n) => place === at[n - 1] + 1).length;
+    return { score: runs * 10 + at.filter((place) => starts.includes(place)).length * 8 - at[0] * 0.1 - t.length * 0.01, at };
   }
-  return { score: score - t.length * 0.01, at };
+  return null;
 }

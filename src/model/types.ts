@@ -16,14 +16,16 @@ export interface Issue {
   order: number; // place inside its group. A card dropped between two others gets the middle value
 }
 
+/** In the order work moves through them: the order of the board and of every menu. */
 export const STATUSES: readonly { id: Status; name: string }[] = [
+  { id: 'backlog', name: 'If time is left' },
+  { id: 'todo', name: 'To do' },
   { id: 'doing', name: 'In progress' },
   { id: 'review', name: 'In review' },
-  { id: 'todo', name: 'To do' },
-  { id: 'backlog', name: 'If time is left' },
   { id: 'done', name: 'Done' },
 ];
-export const BOARD: readonly Status[] = ['backlog', 'todo', 'doing', 'review', 'done'];
+/** The list starts with what is closest to done, so active work is on screen without scrolling. */
+export const LIST_ORDER: readonly Status[] = ['review', 'doing', 'todo', 'backlog', 'done'];
 export const AREAS: readonly { id: Area; name: string }[] = [
   { id: 'layout', name: 'Layout' },
   { id: 'state', name: 'State' },
@@ -47,6 +49,6 @@ export const keyOf = (issue: Issue) => `H-${issue.num}`;
 export function isIssue(x: unknown): x is Issue {
   const i = x as Issue;
   return !!i && typeof i === 'object' && typeof i.id === 'string' && Number.isInteger(i.num) && typeof i.title === 'string' && i.title.trim() !== ''
-    && typeof i.note === 'string' && BOARD.includes(i.status) && AREAS.some((a) => a.id === i.area) && PRIORITIES.some((p) => p.id === i.priority)
+    && typeof i.note === 'string' && STATUSES.some((s) => s.id === i.status) && AREAS.some((a) => a.id === i.area) && PRIORITIES.some((p) => p.id === i.priority)
     && (i.start === null || (Number.isInteger(i.start) && i.start >= 0 && i.start < 72)) && Number.isInteger(i.hours) && i.hours > 0 && Number.isFinite(i.order);
 }

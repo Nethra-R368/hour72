@@ -3,6 +3,7 @@ import test from 'node:test';
 import { fuzzy } from '../src/model/fuzzy.ts';
 import { dayOf, groupsOf, matches, parseFilter, settle } from '../src/model/query.ts';
 import { seed } from '../src/model/seed.ts';
+import { STATUSES } from '../src/model/types.ts';
 
 const issues = new Map(seed().map((i) => [i.id, i]));
 const ids = (text: string, layout: 'list' | 'board' | 'hours' = 'list') => groupsOf(issues, text, layout).flatMap((g) => g.ids);
@@ -29,6 +30,12 @@ test('list, board and hours show the same issues', () => {
   assert.equal(groupsOf(issues, 'is:done', 'list').length, 1);
 });
 
+test('the list starts with what is closest to done, the board follows the work', () => {
+  const some = new Map(seed().slice(0, 5).map((i, n) => [i.id, { ...i, status: STATUSES[n].id }]));
+  assert.deepEqual(groupsOf(some, '', 'list').map((g) => g.name), ['In review', 'In progress', 'To do', 'If time is left', 'Done']);
+  assert.deepEqual(groupsOf(some, '', 'board').map((g) => g.name), ['If time is left', 'To do', 'In progress', 'In review', 'Done']);
+});
+
 test('hours belong to the right day', () => {
   assert.deepEqual([0, 23, 24, 47, 48, 71, null].map(dayOf), ['1', '1', '2', '2', '3', '3', 'none']);
   assert.ok(matches(issues.get('s1')!, parseFilter('day:none')));
@@ -43,12 +50,16 @@ test('the cursor lands on the next row that is still there', () => {
   assert.equal(settle(rows, rows, null), null);
 });
 
-test('command search: starts of words win, letters must be in order', () => {
+test('command search: letters run on or start a word', () => {
   const names = ['Show shortcuts', 'Switch theme', 'Set status', 'Set priority', 'Go to board'];
   const best = (q: string) => names.map((n) => ({ n, hit: fuzzy(q, n) })).filter((x) => x.hit).sort((a, b) => b.hit!.score - a.hit!.score)[0]?.n;
   assert.equal(best('stat'), 'Set status');
   assert.equal(best('sp'), 'Set priority');
+  assert.equal(best('set st'), 'Set status');
+  assert.equal(best('hortc'), 'Show shortcuts');
   assert.equal(best('board'), 'Go to board');
   assert.equal(best('xq'), undefined);
   assert.deepEqual(fuzzy('gtb', 'Go to board')!.at, [0, 3, 6]);
+  assert.equal(fuzzy('undo', 'Dry run: rebuild one screen'), null);
+  assert.equal(fuzzy('a'.repeat(40), 'a '.repeat(39)), null);
 });
