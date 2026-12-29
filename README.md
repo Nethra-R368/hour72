@@ -4,6 +4,7 @@
 
 A small issue tracker, fast enough to drive from the keyboard. Its 34 issues are my build plan for the
 72-hour finale of [Clone Hackathon](https://hax.baby/clone), so the plan and the proof are the same thing.
+The written plan is in [BLUEPRINT.md](BLUEPRINT.md).
 
 > **What this is.** A Clone Hackathon round 1 build by [Nethra-R368](https://github.com/Nethra-R368), started on
 > 29 December 2026. It studies how [Linear](https://linear.app) behaves and rebuilds a slice of it clean-room, from using the
